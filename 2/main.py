@@ -1,8 +1,6 @@
 def solution():
-    # with open("2/input.txt") as f:
-    #     steps = f.readline()
-
-    steps = "roygbv"
+    with open("2/input.txt") as f:
+        steps = f.readline()
 
     current_position = "r"
     has_moved = 0
@@ -21,8 +19,11 @@ def solution():
     for i, v in enumerate(steps):
         step = v
 
+        print(f"Step: {step}")
+
         if step == current_position:
             has_moved += number_of_waypoints
+            print(f"Moved: {number_of_waypoints}")
 
             continue
 
@@ -35,6 +36,8 @@ def solution():
             moved += number_of_waypoints
 
         has_moved += moved
+
+        current_position = step
 
     print(has_moved)
 
