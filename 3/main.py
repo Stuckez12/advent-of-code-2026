@@ -20,7 +20,7 @@ def solution(mappings: list[list[str]]):
                 except IndexError:
                     continue
 
-                if down_row[pos+1] != "#":
+                if down_row[pos] != "#":
                     continue
 
                 if down_row[top_pos_real] != "#":
