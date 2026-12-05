@@ -44,10 +44,15 @@ def remapping_instructions(instructions: str) -> str:
 
     final_instructions = instruction_list.pop("r")
 
-    sorted_instructions= {k: v for k, v in sorted(instruction_list.items(), key=lambda item: len(item[1]), reverse=False)}
+    tmp_instructions = ""
 
-    for step in sorted_instructions.values():
-        final_instructions += step
+    for step_type in NUMERICAL_MAPPING:
+        if step_type in instruction_list:
+            tmp_instructions = instruction_list[step_type] + tmp_instructions
+
+    final_instructions += tmp_instructions
+
+    print(final_instructions)
 
     return final_instructions
 
