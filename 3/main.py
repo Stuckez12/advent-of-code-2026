@@ -6,11 +6,13 @@ def solution(mappings: list[list[str]]):
             if col != "#":
                 continue
 
-            for top_pos, top_corner in enumerate(row[pos:]):
+            for top_pos, top_corner in enumerate(row[pos+1:]):
                 if top_corner != "#":
                     continue
 
-                down_pos = top_pos - pos
+                top_pos_real = top_pos + pos+1
+
+                down_pos = top_pos_real - pos
 
                 try:
                     down_row = mappings[col_pos + down_pos]
@@ -18,11 +20,13 @@ def solution(mappings: list[list[str]]):
                 except IndexError:
                     continue
 
-                if down_row[pos] != "#":
+                if down_row[pos+1] != "#":
                     continue
 
-                if down_row[top_pos] != "#":
+                if down_row[top_pos_real] != "#":
                     continue
+
+                print(f"({pos}, {top_pos_real})({pos+down_pos}, {top_pos_real+down_pos})")
 
                 square_count += 1
 
@@ -42,5 +46,6 @@ if "__main__" == __name__:
         input = f.readlines()
 
     maps = mapping(input)
+    
 
     solution(maps)
