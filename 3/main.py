@@ -1,0 +1,46 @@
+def solution(mappings: list[list[str]]):
+    square_count = 0
+
+    for col_pos, row in enumerate(mappings[:-1]):
+        for pos, col in enumerate(row[:-1]):  # Need not check outerbound for square
+            if col != "#":
+                continue
+
+            for top_pos, top_corner in enumerate(row[pos:]):
+                if top_corner != "#":
+                    continue
+
+                down_pos = top_pos - pos
+
+                try:
+                    down_row = mappings[col_pos + down_pos]
+
+                except IndexError:
+                    continue
+
+                if down_row[pos] != "#":
+                    continue
+
+                if down_row[top_pos] != "#":
+                    continue
+
+                square_count += 1
+
+    print(square_count)
+
+
+def mapping(input: list[str]):
+    mappings = []
+    for row in input:
+        mappings.append(list(row)[:-1])
+
+    return mappings
+
+
+if "__main__" == __name__:
+    with open("3/input.txt") as f:
+        input = f.readlines()
+
+    maps = mapping(input)
+
+    solution(maps)
