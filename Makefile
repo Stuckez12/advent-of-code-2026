@@ -1,4 +1,9 @@
-.PHONY: 1 
+.PHONY: 1 2
 
-1:
-	python3 1/main.py
+DAY = 1
+solution:
+ifndef DAY
+	$(error 'DAY is not set')
+endif
+
+	python3 ${DAY}/main.py
