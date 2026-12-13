@@ -66,91 +66,90 @@ def solution_2(mappings: list[list[str]]):
             len_x_pos = row_length - x_pos - 1
             len_y_pos = row_length - y_pos - 1
 
-            len_pos = min(len_x_pos, len_y_pos)  # TODO: Somehow change this into a for loop that checks for all positional rotational squares from coordinates
+            len_pos_m = min(len_x_pos, len_y_pos)
 
+            for len_pos in range(0, len_pos_m+1):
+                actual_len_x_pos = x_pos + len_pos
 
+                top_x_list = []
+                bottom_x_list = []
+                left_y_list = []
+                right_y_list = []
 
-            actual_len_x_pos = x_pos + len_pos
+                e += 1
 
-            top_x_list = []
-            bottom_x_list = []
-            left_y_list = []
-            right_y_list = []
+                # print(f"X:Y --- {x_pos}:{y_pos}")
 
-            e += 1
+                try:
+                    # print("1")
+                    top_x_list = row[x_pos:actual_len_x_pos]
+                    # print("2")
+                    bottom_x_list = mappings[y_pos+len_pos][x_pos+1:actual_len_x_pos+1]
 
-            # print(f"X:Y --- {x_pos}:{y_pos}")
+                    # print("3")
+                    right_y_list = [mappings[get_y_pos+y_pos][actual_len_x_pos] for get_y_pos in range(0, len_pos)]
 
-            try:
-                # print("1")
-                top_x_list = row[x_pos:actual_len_x_pos]
-                # print("2")
-                bottom_x_list = mappings[y_pos+len_pos][x_pos+1:actual_len_x_pos+1]
+                    # print("4")
+                    # for len_y_pos in range(0, len_x_pos):
+                    #     print(f"{len_y_pos-actual_len_x_pos} --- {actual_len_x_pos}")
 
-                # print("3")
-                right_y_list = [mappings[get_y_pos+y_pos][actual_len_x_pos] for get_y_pos in range(0, len_pos)]
+                    left_y_list = [mappings[get_y_pos+y_pos+1][x_pos] for get_y_pos in range(0, len_pos)]
 
-                # print("4")
-                # for len_y_pos in range(0, len_x_pos):
-                #     print(f"{len_y_pos-actual_len_x_pos} --- {actual_len_x_pos}")
+                    # print("5")
 
-                left_y_list = [mappings[get_y_pos+y_pos+1][x_pos] for get_y_pos in range(0, len_pos)]
-
-                # print("5")
-
-            except Exception as err:
-                # print(err)
-                continue
-
-            
-            # print(f"X:Y --- {x_pos}:{y_pos}")
-
-            
-            bottom_x_list = list(reversed(bottom_x_list))
-            left_y_list = list(reversed(left_y_list))
-
-            # print("")
-            # print(f"len_pos: {len_pos}")
-            # print(f"X - {x_pos}")
-            # print(top_x_list)
-            # print(bottom_x_list)
-            # print(f"Y - {y_pos}")
-            # print(right_y_list)
-            # print(left_y_list)
-
-            # print(f"TX: {len(top_x_list)} | BX: {len(bottom_x_list)} | TY: {len(right_y_list)} | BY: {len(left_y_list)}")
-
-
-            p+= 1
-            if len(top_x_list) == len(bottom_x_list) == len(right_y_list) == len(left_y_list):
-                pass
-
-            else:
-                f+= 1
-                # print(f"TX: {len(top_x_list)} | BX: {len(bottom_x_list)} | RY: {len(right_y_list)} | LY: {len(left_y_list)}")
-
-
-            # Calculating the squares that exist
-
-            list_len = len(top_x_list)
-
-            x = 0
-
-            for pos in range(list_len):
-                tx = top_x_list[pos]
-                bx = bottom_x_list[pos]
-                ly = left_y_list[pos]
-                ry = right_y_list[pos]
-
-                if tx != "#":
+                except Exception as err:
+                    # print(err)
                     continue
 
-                if tx == bx == ly == ry:
-                    count += 1
-                    x += 1
+                
+                # print(f"X:Y --- {x_pos}:{y_pos}")
 
-            if x > 0:
-                print(f"X:Y --- {x_pos}:{y_pos} --- Added: {x}")
+                
+                bottom_x_list = list(reversed(bottom_x_list))
+                left_y_list = list(reversed(left_y_list))
+
+                # print("")
+                # print(f"len_pos: {len_pos}")
+                # print(f"X - {x_pos}")
+                # print(top_x_list)
+                # print(bottom_x_list)
+                # print(f"Y - {y_pos}")
+                # print(right_y_list)
+                # print(left_y_list)
+
+                # print(f"TX: {len(top_x_list)} | BX: {len(bottom_x_list)} | TY: {len(right_y_list)} | BY: {len(left_y_list)}")
+
+
+                p+= 1
+                if len(top_x_list) == len(bottom_x_list) == len(right_y_list) == len(left_y_list):
+                    pass
+
+                else:
+                    f+= 1
+                    # print(f"TX: {len(top_x_list)} | BX: {len(bottom_x_list)} | RY: {len(right_y_list)} | LY: {len(left_y_list)}")
+
+
+                # Calculating the squares that exist
+
+                list_len = len(top_x_list)
+
+                x = 0
+
+                for pos in range(list_len):
+                    tx = top_x_list[pos]
+                    bx = bottom_x_list[pos]
+                    ly = left_y_list[pos]
+                    ry = right_y_list[pos]
+
+                    if tx != "#":
+                        continue
+
+                    if tx == bx == ly == ry:
+                        count += 1
+                        x += 1
+
+                # if x > 0:
+                #     print(f"X:Y --- {x_pos}:{y_pos} --- Added: {x}")
 
     # print(f"Exist: {e}")
     # print(f"Processed: {p}")
@@ -162,44 +161,9 @@ def solution_2(mappings: list[list[str]]):
 
 
 if "__main__" == __name__:
-    with open("3/test.txt") as f:
+    with open("3/input.txt") as f:
         input = f.readlines()
 
     maps = mapping(input)
     
     solution_2(maps)
-
-
-
-
-
-
-
-
-# x_pos = 0
-# y_pos = 5
-# row_length = 5
-
-# len_x_pos = 6
-
-# actual_len_x_pos = 6
-
-# top_x_list = []
-# bottom_x_list = []
-# left_y_list = []
-# right_y_list = []
-
-
-# try:
-
-#     top_x_list = row[0:6]
-
-#     bottom_x_list = mappings[6][1:7]
-
-#     right_y_list = [mappings[get_y_pos+5][6] for get_y_pos in range(0, 6)]
-
-#     left_y_list = [mappings[len_y_pos+6][0] for len_y_pos in range(0, 6)]
-
-# except Exception as err:
-#     # print(err)
-#     continue
