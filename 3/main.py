@@ -64,9 +64,13 @@ def solution_2(mappings: list[list[str]]):
             # a += 1
 
             len_x_pos = row_length - x_pos - 1
-            len_y_pos = len_x_pos
+            len_y_pos = row_length - y_pos - 1
 
-            actual_len_x_pos = x_pos + len_x_pos
+            len_pos = min(len_x_pos, len_y_pos)
+
+
+
+            actual_len_x_pos = x_pos + len_pos
 
             top_x_list = []
             bottom_x_list = []
@@ -75,41 +79,44 @@ def solution_2(mappings: list[list[str]]):
 
             e += 1
 
-            print(f"X:Y --- {x_pos}:{y_pos}")
+            # print(f"X:Y --- {x_pos}:{y_pos}")
 
             try:
-                print("1")
+                # print("1")
                 top_x_list = row[x_pos:actual_len_x_pos]
-                print("2")
-                bottom_x_list = mappings[y_pos+len_y_pos][x_pos+1:actual_len_x_pos+1]
+                # print("2")
+                bottom_x_list = mappings[y_pos+len_pos][x_pos+1:actual_len_x_pos+1]
 
-                print("3")
-                right_y_list = [mappings[get_y_pos+y_pos][actual_len_x_pos] for get_y_pos in range(0, len_y_pos)]
+                # print("3")
+                right_y_list = [mappings[get_y_pos+y_pos][actual_len_x_pos] for get_y_pos in range(0, len_pos)]
 
-                print("4")
+                # print("4")
                 # for len_y_pos in range(0, len_x_pos):
                 #     print(f"{len_y_pos-actual_len_x_pos} --- {actual_len_x_pos}")
 
-                left_y_list = [mappings[len_y_pos+y_pos+1][x_pos] for len_y_pos in range(0, len_y_pos)]
+                left_y_list = [mappings[get_y_pos+y_pos+1][x_pos] for get_y_pos in range(0, len_pos)]
 
-                print("5")
+                # print("5")
 
             except Exception as err:
                 # print(err)
                 continue
 
             
+            # print(f"X:Y --- {x_pos}:{y_pos}")
+
+            
             bottom_x_list = list(reversed(bottom_x_list))
             left_y_list = list(reversed(left_y_list))
 
-            print("")
-            print(f"len_x_pos: {len_x_pos}")
-            print(f"X - {x_pos}")
-            print(top_x_list)
-            print(bottom_x_list)
-            print(f"Y - {y_pos}")
-            print(right_y_list)
-            print(left_y_list)
+            # print("")
+            # print(f"len_pos: {len_pos}")
+            # print(f"X - {x_pos}")
+            # print(top_x_list)
+            # print(bottom_x_list)
+            # print(f"Y - {y_pos}")
+            # print(right_y_list)
+            # print(left_y_list)
 
             # print(f"TX: {len(top_x_list)} | BX: {len(bottom_x_list)} | TY: {len(right_y_list)} | BY: {len(left_y_list)}")
 
@@ -127,6 +134,8 @@ def solution_2(mappings: list[list[str]]):
 
             list_len = len(top_x_list)
 
+            x = 0
+
             for pos in range(list_len):
                 tx = top_x_list[pos]
                 bx = bottom_x_list[pos]
@@ -138,6 +147,10 @@ def solution_2(mappings: list[list[str]]):
 
                 if tx == bx == ly == ry:
                     count += 1
+                    x += 1
+
+            if x > 0:
+                print(f"X:Y --- {x_pos}:{y_pos} --- Added: {x}")
 
     # print(f"Exist: {e}")
     # print(f"Processed: {p}")
