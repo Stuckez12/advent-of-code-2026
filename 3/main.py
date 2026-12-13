@@ -66,7 +66,7 @@ def solution_2(mappings: list[list[str]]):
             len_x_pos = row_length - x_pos - 1
             len_y_pos = row_length - y_pos - 1
 
-            len_pos = min(len_x_pos, len_y_pos)
+            len_pos = min(len_x_pos, len_y_pos)  # TODO: Somehow change this into a for loop that checks for all positional rotational squares from coordinates
 
 
 
