@@ -52,8 +52,19 @@ def solution(input: list[str]):
     print(count)
 
 
+def solution_2(input: list[str]):
+    total_instructions = ""
+
+    for instructions in input:
+        total_instructions += instructions[:-1]
+
+    print(required_instructions(total_instructions))
+
+
 if "__main__" == __name__:
     with open("4/input.txt") as f:
         input = f.readlines()
 
     solution(input)
+    solution_2(input)
+
