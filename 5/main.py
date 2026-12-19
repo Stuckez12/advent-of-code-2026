@@ -104,52 +104,68 @@ def append_final_value(all_values, value):
     return all_values
 
 
+def recursive(buttons, all_values, current_value, depth=1):
+    for button in buttons:
+        action = BUTTON_ACTION[button]
+
+        if action is None:
+            all_values = append_final_value(all_values, current_value)
+
+            continue
+
+        if depth > 9:
+            return append_final_value(all_values, current_value)
+
+        new_value = action(current_value)
+
+        recursive(buttons, all_values, new_value, depth+1)
+
+    return all_values
+
 def solution(input: str):
     buttons = input.split(" ")
 
     buttons.append("None")
 
-    all_values = []
+    # for first_button in buttons:
+    #     action = BUTTON_ACTION[first_button]
 
-    starting_value = "0"
+    #     print(f"First: {first_button} | {starting_value}")
 
-    for first_button in buttons:
-        action = BUTTON_ACTION[first_button]
+    #     if action is None:
+    #         all_values = append_final_value(all_values, starting_value)
 
-        print(f"First: {first_button} | {starting_value}")
+    #         continue
 
-        if action is None:
-            all_values = append_final_value(all_values, starting_value)
+    #     first_value = action(starting_value)
 
-            continue
+    #     for second_button in buttons:
+    #         second_action = BUTTON_ACTION[second_button]
 
-        first_value = action(starting_value)
-
-        for second_button in buttons:
-            second_action = BUTTON_ACTION[second_button]
-
-            print(f"Second: {second_button} | {first_value}")
+    #         print(f"Second: {second_button} | {first_value}")
             
-            if second_action is None:
-                all_values = append_final_value(all_values, first_value)
+    #         if second_action is None:
+    #             all_values = append_final_value(all_values, first_value)
 
-                continue
+    #             continue
 
-            second_value = second_action(first_value)
+    #         second_value = second_action(first_value)
 
-            for third_button in buttons:
-                third_action = BUTTON_ACTION[third_button]
+    #         for third_button in buttons:
+    #             third_action = BUTTON_ACTION[third_button]
             
-                if third_action is None:
-                    all_values = append_final_value(all_values, second_value)
+    #             if third_action is None:
+    #                 all_values = append_final_value(all_values, second_value)
 
-                    continue
+    #                 continue
 
-                print(f"Third: {third_button} | {second_value}")
+    #             print(f"Third: {third_button} | {second_value}")
                 
-                third_value = third_action(second_value)
+    #             third_value = third_action(second_value)
 
-                append_final_value(all_values, third_value)
+    #             append_final_value(all_values, third_value)
+
+    all_values = recursive(buttons, [], "0")
 
     final = 0
 
