@@ -113,10 +113,13 @@ def recursive(buttons, all_values, current_value, depth=1):
 
             continue
 
-        if depth > 9:
+        if depth > 8:
             return append_final_value(all_values, current_value)
 
         new_value = action(current_value)
+
+        if int(new_value) > 9999:
+            return append_final_value(all_values, current_value)
 
         recursive(buttons, all_values, new_value, depth+1)
 
