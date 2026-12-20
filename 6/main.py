@@ -250,6 +250,6 @@ if "__main__" == __name__:
 
     data = format_input(input)
 
-    # solution(data)
+    solution(data)
 
     solution_2(data)
