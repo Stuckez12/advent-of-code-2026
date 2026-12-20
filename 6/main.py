@@ -1,3 +1,7 @@
+import sys
+from typing import Literal, cast
+
+
 def solution(data: dict):
     mapped_numbers: dict[int, list[int]] = data["map"]
     numbered_connections: dict[int, int] = data["conn"]
@@ -11,8 +15,105 @@ def solution(data: dict):
 
     # Calculate grid size
 
-    width_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 0)
-    height_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 1)
+    grid = flood_fill(mapped_numbers, numbered_connections, corner_number, wh_orientation='normal')
+
+    # Grid mapped out completely
+
+    middle_x = round(len(grid) / 2)
+    middle_y = round(len(grid[0]) / 2)
+
+    print(grid[middle_x][middle_y])  # Part 1
+
+
+def solution_2(data: dict):
+    mapped_numbers: dict[int, list[int]] = data["map"]
+    numbered_connections: dict[int, int] = data["conn"]
+
+    corners = []
+
+    for key, value in numbered_connections.items():
+        if value == 2:
+            corners.append(key)
+
+    assert len(corners) == 4, "You no longer have a square"
+
+    orientation_mappings = {
+        1: (47,30),
+        2: (29,59),
+        3: (56,35),
+    }
+
+    for corner in corners:
+        for orientation in ["normal", "flipped"]:
+            grid = flood_fill(mapped_numbers, numbered_connections, corner, wh_orientation=orientation)
+
+            this_orientation_failed = False
+
+            for x, row in enumerate(grid):
+                for y, node in enumerate(row):
+                    if node != 1:
+                        continue
+
+                    # Main stuff here
+                    real_x, real_y = orientation_mappings[1]
+
+                    diff_x = real_x - x
+                    diff_y = real_y - y
+
+                    try:
+                        x2, y2 = orientation_mappings[2]
+
+                        if grid[x2-diff_x][y2-diff_y] != 2:
+                            this_orientation_failed = True
+
+                            break
+
+                        x3, y3 = orientation_mappings[3]
+
+                        if grid[x3-diff_x][y3-diff_y] != 3:
+                            this_orientation_failed = True
+
+                            break
+
+                        # Valid orientation found from input
+                        for xx, row in enumerate(grid):
+                            for yy, node in enumerate(row):
+                                if node != 2026:
+                                    continue
+
+                                print(f"Coords for light 2026: {xx},{yy}")
+
+                                sys.exit(0)
+
+                    except IndexError:
+                        this_orientation_failed = True
+                        
+                        break
+
+                if this_orientation_failed:
+                    break
+
+
+def flood_fill(mapped_numbers: dict[int, list[int]], numbered_connections: dict[int, int], corner_number: int, wh_orientation: str) -> list[list[int]]:
+    has_got_lists = True
+
+    width_list = []
+    height_list = []
+
+    match wh_orientation:
+        case "normal":
+            width_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 0)
+            height_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 1)
+
+        case "flipped":
+            width_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 1)
+            height_list = grid_size_calc_length(mapped_numbers, numbered_connections, corner_number, 0)
+
+        case _:
+            has_got_lists = False
+    
+    if not has_got_lists:
+        raise ValueError("Invalid wh_orientation text")
 
     # Prepare grid
     grid = [[0 for _ in range(len(width_list))] for _ in range(len(height_list))]
@@ -37,18 +138,9 @@ def solution(data: dict):
             grid[x_coord][y_coord] = unsolved_node_found
             unsolved_coords_to_check = add_new_coords(unsolved_coords_to_check, grid, x_coord, y_coord)
 
-        # else:
-        #     print("No node found for solving")
-
         solved_numbers.append(unsolved_node_found)
 
-    # Grid mapped out completely
-
-    middle_x = round(len(width_list) / 2)
-    middle_y = round(len(height_list) / 2)
-
-    print(grid[middle_x][middle_y])
-
+    return grid
 
 
 def add_new_coords(unsolved_coords_to_check: list[tuple[int,int]], grid: list[list[int]], x: int, y: int):
@@ -159,4 +251,6 @@ if "__main__" == __name__:
 
     data = format_input(input)
 
-    solution(data)
+    # solution(data)
+
+    solution_2(data)
