@@ -1,3 +1,4 @@
+from copy import deepcopy
 from enum import Enum
 import re
 
@@ -16,16 +17,21 @@ def solution(input: dict[str, str]):
 
     starting_pos = "SHOVEL"
 
-    print(retrieve_position_of_item(formatted_data, starting_pos))
+    # print(retrieve_position_of_item(formatted_data, starting_pos))  # Part 1
+
+    new_data = []
+
+    for key, data in formatted_data.items():
+        if data["coords"] is None:
+            new_data.append(retrieve_position_of_item(formatted_data, key))
+
+    print(new_data)
 
 
 def retrieve_position_of_item(formatted_data, pointer) -> tuple[int, int]:
     pointer_data = formatted_data[pointer]  # Get metadata for each point
 
     if pointer_data["coords"] is not None:
-        source = "given" if pointer_data["type"] == InstructionType.EXACT else "stored"
-        print(f"{pointer}: using {source} coordinates {pointer_data['coords']}")
-
         return pointer_data["coords"]
 
     match pointer_data["type"]:
@@ -47,31 +53,46 @@ def retrieve_position_of_item(formatted_data, pointer) -> tuple[int, int]:
 
             formatted_data[pointer]["coords"] = (middle_x, middle_y)
 
-            print(
-                f"{pointer}: midpoint between {required_pointer_from} {position_from} "
-                f"and {required_pointer_to} {position_to} -> {pointer_data['coords']}"
-            )
-
             return formatted_data[pointer]["coords"]
 
         case InstructionType.OFFSET:
-            required_pointer = pointer_data["requires"][0] # Should only be one
+            try:
+                required_pointer = pointer_data["requires"][0] # Should only be one
 
-            position = retrieve_position_of_item(formatted_data, required_pointer)
-            offset_pos = pointer_data["data"]
+                # print(required_pointer)
 
-            x = position[0] + int(offset_pos["x"])
-            y = position[1] + int(offset_pos["y"])
+                position = retrieve_position_of_item(formatted_data, required_pointer)
+                offset_pos = pointer_data["data"]
 
-            formatted_data[pointer]["coords"] = (x, y)
+                x = position[0] + int(offset_pos["x"])
+                y = position[1] + int(offset_pos["y"])
 
-            print(
-                f"{pointer}: offset from {required_pointer} {position}, "
-                f"x = {position[0]} + ({offset_pos['x']}), "
-                f"y = {position[0]} + ({offset_pos['y']}) -> {pointer_data['coords']}"
-            )
+                formatted_data[pointer]["coords"] = (x, y)
 
-            return formatted_data[pointer]["coords"]
+                return formatted_data[pointer]["coords"]
+
+            except KeyError:
+                print("Key error occurred")
+                new_data = deepcopy(pointer_data)
+
+                new_starting_node = new_data['requires'][0]
+                new_data['requires'][0] = pointer
+
+                formatted_data[new_starting_node] = new_data
+                print(new_starting_node)
+
+                position = retrieve_position_of_item(formatted_data, new_starting_node)
+                offset_pos = new_data["data"]
+
+                x = position[0] + int(offset_pos["x"])
+                y = position[1] + int(offset_pos["y"])
+
+                formatted_data[pointer]["coords"] = (x, y)
+
+                return formatted_data[pointer]["coords"]
+
+
+a={'coords': None, 'instruction': 'PT is -285,-460 from TBQ', 'type': 'OFFSET', 'data': {'x': -285, 'y': -460}, 'requires': ['TBQ']}
 
 
 def get_instruction_data(instruction: str):
