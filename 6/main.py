@@ -54,7 +54,6 @@ def solution_2(data: dict):
                     if node != 1:
                         continue
 
-                    # Main stuff here
                     real_x, real_y = orientation_mappings[1]
 
                     diff_x = real_x - x
@@ -81,7 +80,7 @@ def solution_2(data: dict):
                                 if node != 2026:
                                     continue
 
-                                print(f"Coords for light 2026: {xx},{yy}")
+                                print(f"Coords for light 2026: {xx+diff_x},{yy+diff_y}")
 
                                 sys.exit(0)
 
