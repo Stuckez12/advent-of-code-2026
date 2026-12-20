@@ -1,3 +1,6 @@
+from functools import partial
+
+
 def append_number(display: str, number: int, *args) -> str:
     if display == "0":
         return str(number)
@@ -105,21 +108,30 @@ def append_final_value(all_values, value):
 
 
 def recursive(buttons, all_values, current_value, depth=1):
+    all_values = append_final_value(all_values, current_value)
+
     for button in buttons:
         action = BUTTON_ACTION[button]
+
+        if depth <= 3:
+            func = action.func if isinstance(action, partial) else action
+            print(f"Depth: {depth} | Action {func.__name__ if func is not None else None}")
 
         if action is None:
             all_values = append_final_value(all_values, current_value)
 
             continue
 
-        if depth > 8:
+        if depth > 10:
             return append_final_value(all_values, current_value)
 
         new_value = action(current_value)
 
         if int(new_value) > 9999:
-            return append_final_value(all_values, current_value)
+            continue
+
+        # if new_value in all_values:
+        #     return all_values
 
         recursive(buttons, all_values, new_value, depth+1)
 
@@ -178,6 +190,42 @@ def solution(input: str):
     print(final)
 
 
+def solution_2(input: str):
+    to_process_numbers = ["0"]
+    processed_numbers: list[str] = []
+
+    buttons = input.split(" ")
+    # buttons.append("None")
+
+    while len(to_process_numbers) > 0:
+        processing_value = to_process_numbers.pop()
+
+        print(len(to_process_numbers))
+
+        if processing_value in processed_numbers:
+            continue
+
+        for button in buttons:
+            action = BUTTON_ACTION[button]
+
+            new_value = action(processing_value)
+
+            all_accounted_numbers = processed_numbers + to_process_numbers
+
+            if int(new_value) > 9999:
+                continue
+
+            if new_value not in all_accounted_numbers:
+                to_process_numbers.append(new_value)
+        
+        processed_numbers.append(processing_value)
+
+    final = 0
+    
+    for val in processed_numbers:
+        final += int(val)
+
+    print(final)
 
 def buttons_avail(input: str):
     buttons = input.split(" ")
@@ -185,17 +233,10 @@ def buttons_avail(input: str):
     for button in buttons:
         value = button[1:-1]
 
-        
-
-        if value == "oct":
-            BUTTON_ACTION[button] = lambda display: octal(display)
-
-            continue
-
         try:
             int(value)
 
-            BUTTON_ACTION[button] = lambda display, number=value: append_number(display, number)
+            BUTTON_ACTION[button] = partial(append_number, number=int(value))
 
             continue
 
@@ -206,23 +247,25 @@ def buttons_avail(input: str):
         if "*" in value:
             number = int(value[1:])
 
-            BUTTON_ACTION[button] = lambda display, number=number: multiply(display, number)
+            BUTTON_ACTION[button] = partial(multiply, number=number)
 
         elif "/" in value:
             number = int(value[1:])
 
-            BUTTON_ACTION[button] = lambda display, number=number: divide(display, number)
+            BUTTON_ACTION[button] = partial(divide, number=number)
 
         elif "->" in value:
             numbers = value.split("->")
 
-            BUTTON_ACTION[button] = lambda display, number=int(numbers[0]), replacement=int(numbers[1]): convert(display, number, replacement)
+            BUTTON_ACTION[button] = partial(
+                convert, number=int(numbers[0]), replacement=int(numbers[1])
+            )
 
         elif value == "oct":
-            BUTTON_ACTION[button] = lambda display: octal(display)
+            BUTTON_ACTION[button] = octal
 
         elif value == "bksp":
-            BUTTON_ACTION[button] = lambda display: backspace(display)
+            BUTTON_ACTION[button] = backspace
 
     BUTTON_ACTION["None"] = None
 
@@ -239,4 +282,4 @@ if "__main__" == __name__:
 
     buttons_avail(input)
 
-    solution(input)
+    solution_2(input)
